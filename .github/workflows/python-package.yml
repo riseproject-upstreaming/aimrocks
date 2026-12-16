@@ -1,6 +1,8 @@
 name: aimrocks packaging pipeline
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  pull_request:
 
 jobs:
   uploading-wheels:
@@ -38,6 +40,7 @@ jobs:
           python -m twine upload -u __token__ -p "${PYPI_PASSWORD}" artifact/*.whl
 
   linux-dist-aarch64:
+    if: false
     runs-on: m1
     strategy:
       fail-fast: false
@@ -156,6 +159,7 @@ jobs:
           if-no-files-found: error
           
   linux-dist-x86_64:
+    if: false
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
@@ -227,6 +231,7 @@ jobs:
           if-no-files-found: error
 
   macos-deps:
+    if: false
     runs-on: m1
     strategy:
       fail-fast: false
@@ -274,6 +279,7 @@ jobs:
 
 
   macos-dist:
+    if: false
     runs-on: m1
     needs: macos-deps
     strategy:
